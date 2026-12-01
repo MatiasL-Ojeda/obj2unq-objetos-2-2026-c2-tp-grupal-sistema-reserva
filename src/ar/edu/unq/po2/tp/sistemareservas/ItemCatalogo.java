@@ -30,7 +30,7 @@ public abstract class ItemCatalogo {
     public String getNombre(){return nombre;}
     public String getProveedor(){return proveedor;}
     public Categoria getCategoria(){return categoria;}
-
+    public int getCodigo(){return codigo;}
     public boolean tieneDisponibilidad(){return disponible;}
     public void setDisponibilidad(boolean disponible){this.disponible = disponible;}
 

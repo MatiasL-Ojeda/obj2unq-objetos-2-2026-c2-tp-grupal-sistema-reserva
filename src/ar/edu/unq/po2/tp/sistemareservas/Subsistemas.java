@@ -4,6 +4,6 @@ package ar.edu.unq.po2.tp.sistemareservas;
 public abstract class Subsistemas {
     MailSender remitente;
 
-    Boolean SonDistintos (Reserva re1, Reserva re2) { return re1 != re2; }
-    public void upDate(String direccionDestino, Reserva estadoAnterior, Reserva nuevoEstado){}
+    Boolean SonDistintos (EstadoReserva re1, EstadoReserva re2) { return re1 != re2; }
+    public void upDate(String direccionDestino, EstadoReserva estadoAnterior, EstadoReserva nuevoEstado){}
 }

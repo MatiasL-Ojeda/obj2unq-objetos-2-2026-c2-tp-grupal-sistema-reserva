@@ -32,8 +32,8 @@ class SistemasPerifericosTest {
 
     @Test
     void notificaATodosLosSubsistemas() {
-        Reserva anterior = mock(Reserva.class);
-        Reserva nuevo = mock(Reserva.class);
+        EstadoReserva anterior = mock(EstadoReserva.class);
+        EstadoReserva nuevo = mock(EstadoReserva.class);
 
         sistema.notificar(anterior, nuevo);
 
@@ -46,7 +46,7 @@ class SistemasPerifericosTest {
         Subsistemas sub3 = mock(Subsistemas.class);
 
         sistema.add(sub3);
-        sistema.notificar(mock(Reserva.class), mock(Reserva.class));
+        sistema.notificar(mock(EstadoReserva.class), mock(EstadoReserva.class));
 
         verify(sub3).upDate(anyString(), any(), any());
     }
@@ -55,7 +55,7 @@ class SistemasPerifericosTest {
     void eliminaUnSubsistema() {
         sistema.delete(sub1);
 
-        sistema.notificar(mock(Reserva.class), mock(Reserva.class));
+        sistema.notificar(mock(EstadoReserva.class), mock(EstadoReserva.class));
 
         verify(sub1, never()).upDate(anyString(), any(), any());
     }
@@ -71,8 +71,8 @@ class SistemasPerifericosTest {
     @Test
     void subsistemasMetodosBase() {
         Subsistemas subBase = new Subsistemas() {};
-        Reserva r1 = mock(Reserva.class);
-        Reserva r2 = mock(Reserva.class);
+        EstadoReserva r1 = mock(EstadoReserva.class);
+        EstadoReserva r2 = mock(EstadoReserva.class);
 
         assertFalse(subBase.SonDistintos(r1, r1));
         assertTrue(subBase.SonDistintos(r1, r2));

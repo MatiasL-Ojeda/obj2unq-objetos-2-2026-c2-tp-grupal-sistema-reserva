@@ -4,30 +4,20 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class Catalogo {
-    private final List<ItemCatalogo> catalogo = new LinkedList<>() {
+    private final List<ItemCatalogo> items = new LinkedList<>() {
     }; // El catálogo de los servicios elegidos por el cliente.
-    private Reserva estadoReserva = new SolicitudPendiente(); // El estado de la reserva inicial del cliente.
-    private final SistemasPerifericos subsistemas;
-
-    public Catalogo(ItemCatalogo itemCatalogo, SistemasPerifericos subsistemas){
-        this.subsistemas = subsistemas;
-    }
     public void agregarServicicio(ItemCatalogo servicioAAgregar){
-        if (estadoReserva.getEstadoActual() == TipoEstadoReserva.SOLICITUD_PENDIENTE){
-            catalogo.add(servicioAAgregar);
+        if (servicioAAgregar == null){
+            throw new IllegalArgumentException("No se puede agregar un item nulo.");
+        }
+        if (items.stream().anyMatch(itemCatalogo -> itemCatalogo.getCodigo() == servicioAAgregar.getCodigo())){//Puedo comparar porque son ints
+            throw new IllegalArgumentException("Ese servicio ya se encuentra en el catalogo");
         }
         else {
-            throw new IllegalStateException("No se puede agregar servicios en este momento.");
+            items.add(servicioAAgregar);
         }
     }
-    public void confirmarReserva(){
-        estadoReserva.confirmar(this.estadoReserva, this);
-    }
-    public void setReserva(Reserva r){
-        subsistemas.notificar(estadoReserva, r);
-        this.estadoReserva = r;
-    }
-    public Reserva getEstadoReserva() {
-        return estadoReserva;
+    public void eliminarServicioPorCodigo(int codigo){
+        items.removeIf(itemCatalogo -> itemCatalogo.getCodigo() == codigo);
     }
 }

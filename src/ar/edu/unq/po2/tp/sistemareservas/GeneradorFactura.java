@@ -9,8 +9,8 @@ public class GeneradorFactura extends Subsistemas{
     }
 
     @Override
-    public void upDate(String direccionDestino, Reserva estadoAnterior, Reserva nuevoEstado){
-        if (this.SonDistintos(estadoAnterior, nuevoEstado) && nuevoEstado.getEstadoActual() == TipoEstadoReserva.FINALIZADA){ // confirmo si el nuevoEstado es una instancia de Finalizada.
+    public void upDate(String direccionDestino, EstadoReserva estadoAnterior, EstadoReserva nuevoEstado){
+        if (this.SonDistintos(estadoAnterior, nuevoEstado) && nuevoEstado.getTipo() == TipoEstadoReserva.FINALIZADA){ // confirmo si el nuevoEstado es una instancia de Finalizada.
             Comprobante comprobante = generator.generarComprobante();
             remitente.enviarMail(direccionDestino,
                                 "Finalización de reserva",

@@ -9,55 +9,55 @@ class CatalogoTest {
 
     private SistemasPerifericos perifericos;
     private ItemCatalogo itemCatalogo;
-    private Catalogo sistema;
+    private Reserva reserva;
 
     @BeforeEach
     void setUp() {
         perifericos = mock(SistemasPerifericos.class);
         itemCatalogo = mock(ItemCatalogo.class);
-        sistema     = new Catalogo(itemCatalogo, perifericos);
+        reserva     = new Reserva(perifericos);
     }
 
     @Test
     void notificaCuandoCambiaElEstado() {
-        Reserva nuevoEstado = new Confirmada();
+        EstadoReserva nuevoEstado = new EstadoConfirmada();
 
-        sistema.setReserva(nuevoEstado);
+        reserva.setEstadoActual(nuevoEstado);
 
-        verify(perifericos).notificar(any(SolicitudPendiente.class), same(nuevoEstado));
+        verify(perifericos).notificar(any(EstadoSolicitudPendiente.class), same(nuevoEstado));
     }
 
     @Test
     void actualizaElEstadoDeLaReserva() {
-        Reserva nuevoEstado = new Confirmada();
+        EstadoReserva nuevoEstado = new EstadoConfirmada();
 
-        sistema.setReserva(nuevoEstado);
+        reserva.setEstadoActual(nuevoEstado);
 
-        assertSame(nuevoEstado, sistema.getEstadoReserva());
+        assertSame(nuevoEstado, reserva.getEstadoActual());
     }
 
     @Test
     void confirmaReservaActualizandoEstadoAConfirmada() {
-        sistema.confirmarReserva();
+        reserva.confirmarReserva();
 
-        assertTrue(sistema.getEstadoReserva() instanceof Confirmada);
-        verify(perifericos).notificar(any(SolicitudPendiente.class), any(Confirmada.class));
+        assertTrue(reserva.getEstadoActual().getTipo() == TipoEstadoReserva.CONFIRMADA);
+        verify(perifericos).notificar(any(EstadoSolicitudPendiente.class), any(EstadoConfirmada.class));
     }
 
     @Test
     void agregaServicioCuandoEstadoEsSolicitudPendiente() {
         ItemCatalogo nuevoServicio = mock(ItemCatalogo.class);
 
-        sistema.agregarServicicio(nuevoServicio);
+        reserva.agregarServicicio(nuevoServicio);
 
         verify(itemCatalogo).addCatalogo(nuevoServicio);
     }
 
     @Test
     void lanzarExcepcionAlAgregarServicioEnEstadoConfirmada() {
-        sistema.confirmarReserva();
+        reserva.confirmarReserva();
         ItemCatalogo nuevoServicio = mock(ItemCatalogo.class);
 
-        assertThrows(IllegalStateException.class, () -> sistema.agregarServicicio(nuevoServicio));
+        assertThrows(IllegalStateException.class, () -> reserva.agregarServicicio(nuevoServicio));
     }
 }

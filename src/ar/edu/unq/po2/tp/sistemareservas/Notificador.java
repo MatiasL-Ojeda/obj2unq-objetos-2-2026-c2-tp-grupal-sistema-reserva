@@ -9,23 +9,23 @@ public class Notificador extends Subsistemas{
     }
 
     @Override
-    public void upDate(String direccionDestino, Reserva estadoAnterior, Reserva nuevoEstado){
+    public void upDate(String direccionDestino, EstadoReserva estadoAnterior, EstadoReserva nuevoEstado){
         if (this.SonDistintos(estadoAnterior, nuevoEstado)) {
-            if (nuevoEstado.getEstadoActual() == TipoEstadoReserva.CONFIRMADA){ // confirmo si el nuevoEstado se encuentra en la etapa de Confirmada.
+            if (nuevoEstado.getTipo() == TipoEstadoReserva.CONFIRMADA){ // confirmo si el nuevoEstado se encuentra en la etapa de Confirmada.
                 remitente.enviarMail(
                         direccionDestino,
                         "Su reserva fue confirmada",
                         "Usted a confirmado su reserva, lo estaremos esperando.",
                         adjunto);
             }
-            if (nuevoEstado.getEstadoActual() == TipoEstadoReserva.FINALIZADA){ // confirmo si el nuevoEstado se encuentra en la etapa de Finalizada.
+            if (nuevoEstado.getTipo() == TipoEstadoReserva.FINALIZADA){ // confirmo si el nuevoEstado se encuentra en la etapa de Finalizada.
                 remitente.enviarMail(
                         direccionDestino,
                         "Finalización de reserva",
                         "Gracias por reservar con nosotros, lo esperamos nuevamente.",
                         adjunto);
             }
-            if (nuevoEstado.getEstadoActual() ==  TipoEstadoReserva.EN_CURSO){ // confirmo si el nuevoEstado se encuentra en la etapa de EnCurso.
+            if (nuevoEstado.getTipo() ==  TipoEstadoReserva.EN_CURSO){ // confirmo si el nuevoEstado se encuentra en la etapa de EnCurso.
                 remitente.enviarMail(
                         direccionDestino,
                         "Reserva en curso",

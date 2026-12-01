@@ -25,8 +25,8 @@ class GeneradorFacturaTest {
         when(generador.generarComprobante()).thenReturn(comprobante);
 
         generadorFactura.upDate("cliente@gmail.com",
-                                new EnCurso(),
-                                new Finalizada());
+                                new EstadoEnCurso(),
+                                new EstadoFinalizada());
 
         verify(generador).generarComprobante();
 
@@ -39,8 +39,8 @@ class GeneradorFacturaTest {
     @Test
     void noGeneraComprobanteSiLaReservaNoFinaliza() {
         generadorFactura.upDate("cliente@gmail.com",
-                                new Confirmada(),
-                                new EnCurso());
+                                new EstadoConfirmada(),
+                                new EstadoEnCurso());
 
         verifyNoInteractions(generador);
         verifyNoInteractions(remitente);
@@ -48,7 +48,7 @@ class GeneradorFacturaTest {
 
     @Test
     void noGeneraComprobanteSiNoCambiaElEstado() {
-        Reserva estado = new Finalizada();
+        EstadoReserva estado = new EstadoFinalizada();
 
         generadorFactura.upDate("cliente@gmail.com", estado, estado);
 

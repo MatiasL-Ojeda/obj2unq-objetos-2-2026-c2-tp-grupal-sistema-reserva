@@ -10,7 +10,7 @@ public class SistemasPerifericos {
         this.subsistemas = sub;
         this.cliente = cli;
     }
-    public void notificar (Reserva estadoAnterior, Reserva nuevoEstado) {
+    public void notificar (EstadoReserva estadoAnterior, EstadoReserva nuevoEstado) {
         this.subsistemas.forEach( sub -> sub.upDate(cliente.Correo(), estadoAnterior, nuevoEstado));
     } // Se le notifica a cada subsistema que hubo un cambio.
 
