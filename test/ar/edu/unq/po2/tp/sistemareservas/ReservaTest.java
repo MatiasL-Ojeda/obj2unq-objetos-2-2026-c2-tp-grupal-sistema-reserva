@@ -21,7 +21,7 @@ class ReservaTest {
 
     @Test
     void reservaBaseLanzaExcepcionesEnTodosSusMetodos() {
-        Reserva base = new Reserva() {};
+        Reserva base = new Cancelada() {};
 
         assertThrows(IllegalStateException.class, () -> base.confirmar(base, mockSistema));
         assertThrows(IllegalStateException.class, () -> base.checkear(base, mockSistema));
