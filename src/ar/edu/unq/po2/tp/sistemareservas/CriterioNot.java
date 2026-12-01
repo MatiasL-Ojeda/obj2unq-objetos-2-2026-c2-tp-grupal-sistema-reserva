@@ -8,7 +8,7 @@ public class CriterioNot implements Criterio {
     }
 
     @Override
-    public boolean satisface(Catalogo item) {
+    public boolean satisface(ItemCatalogo item) {
         return !criterio.satisface(item);
     }
 }

@@ -178,9 +178,9 @@ class ReportesTest {
         Servicio s3 = new Servicio("Excursion 1", "Operador A", Categoria.EXCURSION, 500, 0);
         Servicio s4 = new Servicio("Vuelo 1", "Operador B", Categoria.VUELO, 5000, 0);
 
-        List<Catalogo> catalogo = List.of(s1, s2, s3, s4);
+        List<ItemCatalogo> itemCatalogos = List.of(s1, s2, s3, s4);
 
-        ReporteExposicionOperador reporte = new ReporteExposicionOperador(catalogo);
+        ReporteExposicionOperador reporte = new ReporteExposicionOperador(itemCatalogos);
         List<ReporteExposicionOperador.FilaExposicion> filas = reporte.getFilas();
 
         assertEquals(2, filas.size());

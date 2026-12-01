@@ -12,7 +12,7 @@ public class CriterioAnd implements Criterio {
     }
 
     @Override
-    public boolean satisface(Catalogo item) {
+    public boolean satisface(ItemCatalogo item) {
         return criterios.stream().allMatch(c -> c.satisface(item));
     }
 }

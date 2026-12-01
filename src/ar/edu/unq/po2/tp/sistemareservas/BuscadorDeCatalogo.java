@@ -5,17 +5,17 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class BuscadorDeCatalogo {
-    private final List<Catalogo> items;
+    private final List<ItemCatalogo> items;
 
     public BuscadorDeCatalogo() {
         this.items = new ArrayList<>();
     }
 
-    public void agregarItem(Catalogo item) {
+    public void agregarItem(ItemCatalogo item) {
         this.items.add(item);
     }
 
-    public List<Catalogo> buscar(Criterio criterio) {
+    public List<ItemCatalogo> buscar(Criterio criterio) {
         if (criterio == null) {
             return new ArrayList<>();
         }

@@ -1,13 +1,17 @@
 package ar.edu.unq.po2.tp.sistemareservas;
 
-public class EnCurso extends Reserva{
+import static ar.edu.unq.po2.tp.sistemareservas.TipoEstadoReserva.EN_CURSO;
 
+public class EnCurso extends Reserva{
+    private final TipoEstadoReserva estadoActual = EN_CURSO;
     @Override
-    public void finalizar(Reserva r, SistemaCatalogo c){
+    public TipoEstadoReserva getEstadoActual(){return estadoActual;}
+    @Override
+    public void finalizar(Reserva r, Catalogo c){
         c.setReserva(new Finalizada());
     }
     @Override
-    public void cancelar(Reserva r, SistemaCatalogo c){
+    public void cancelar(Reserva r, Catalogo c){
         c.setReserva(new Cancelada());
     }
 }

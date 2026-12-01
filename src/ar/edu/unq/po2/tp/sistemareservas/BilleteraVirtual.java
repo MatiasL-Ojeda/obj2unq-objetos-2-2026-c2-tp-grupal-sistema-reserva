@@ -23,7 +23,7 @@ public class BilleteraVirtual extends MetodoPago{
     }
 
     @Override
-    public void notificarResultado(SistemaCatalogo c) {
+    public void notificarResultado(Catalogo c) {
         super.notificarResultado(c);
         billeteraVirtual.notificacionPush();
     }

@@ -3,16 +3,16 @@ package ar.edu.unq.po2.tp.sistemareservas;
 import java.util.LinkedList;
 import java.util.List;
 
-public class PaqueteTuristico extends Catalogo{
-    private final List<Catalogo> contenidoPaquete = new LinkedList<>();
-    public PaqueteTuristico(String nombre, String proveedor, Categoria c, double descuento) {
-        super(nombre, proveedor, c, 0, descuento);
+public class PaqueteTuristico extends ItemCatalogo {
+    private final List<ItemCatalogo> contenidoPaquete = new LinkedList<>();
+    public PaqueteTuristico(String nombre, String proveedor, Categoria categoria, double descuento) {
+        super(nombre, proveedor, categoria, descuento);
     }
     @Override
-    public double getPrecioBase(){
-        return contenidoPaquete.stream().mapToDouble(Catalogo::getPrecioBase).sum();
+    public double precioFinal(){
+        return contenidoPaquete.stream().mapToDouble(ItemCatalogo::precioFinal).sum();
     }
-    public void addCatalogo(Catalogo c){
+    public void addCatalogo(ItemCatalogo c){
         this.contenidoPaquete.add(c);
     }
 }

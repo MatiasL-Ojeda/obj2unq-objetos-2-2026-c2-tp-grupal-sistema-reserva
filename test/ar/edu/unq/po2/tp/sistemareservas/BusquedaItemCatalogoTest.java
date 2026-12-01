@@ -7,7 +7,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class BusquedaCatalogoTest {
+class BusquedaItemCatalogoTest {
 
     private Servicio hotelCentral;
     private Servicio resortPlaya;
@@ -42,7 +42,7 @@ class BusquedaCatalogoTest {
     void criterioPorNombreSinDistincionDeMayusculas() {
         Criterio criterio = new CriterioPorNombre("hotel");
 
-        List<Catalogo> resultados = buscador.buscar(criterio);
+        List<ItemCatalogo> resultados = buscador.buscar(criterio);
 
         assertEquals(2, resultados.size());
         assertTrue(resultados.contains(hotelCentral));
@@ -54,7 +54,7 @@ class BusquedaCatalogoTest {
     void criterioPorPrecioMaximo() {
         Criterio criterio = new CriterioPorPrecioMaximo(15000);
 
-        List<Catalogo> resultados = buscador.buscar(criterio);
+        List<ItemCatalogo> resultados = buscador.buscar(criterio);
 
         assertEquals(3, resultados.size());
         assertTrue(resultados.contains(hotelCentral));
@@ -68,7 +68,7 @@ class BusquedaCatalogoTest {
     void criterioPorCategoria() {
         Criterio criterio = new CriterioPorCategoria(Categoria.EXCURSION);
 
-        List<Catalogo> resultados = buscador.buscar(criterio);
+        List<ItemCatalogo> resultados = buscador.buscar(criterio);
 
         assertEquals(1, resultados.size());
         assertTrue(resultados.contains(excursionMuseo));
@@ -80,7 +80,7 @@ class BusquedaCatalogoTest {
 
         Criterio criterio = new CriterioPorDisponibilidad();
 
-        List<Catalogo> resultados = buscador.buscar(criterio);
+        List<ItemCatalogo> resultados = buscador.buscar(criterio);
 
         assertEquals(5, resultados.size());
         assertFalse(resultados.contains(vueloBariloche));
@@ -97,7 +97,7 @@ class BusquedaCatalogoTest {
                 new CriterioPorDisponibilidad()
         ));
 
-        List<Catalogo> resultados = buscador.buscar(criterio);
+        List<ItemCatalogo> resultados = buscador.buscar(criterio);
 
         assertEquals(2, resultados.size());
         assertTrue(resultados.contains(hotelCentral));
@@ -112,7 +112,7 @@ class BusquedaCatalogoTest {
                 new CriterioPorNombre("resort")
         ));
 
-        List<Catalogo> resultados = buscador.buscar(criterio);
+        List<ItemCatalogo> resultados = buscador.buscar(criterio);
 
         assertEquals(3, resultados.size());
         assertTrue(resultados.contains(hotelCentral));
@@ -124,7 +124,7 @@ class BusquedaCatalogoTest {
     void criterioNotSimple() {
         Criterio criterio = new CriterioNot(new CriterioPorCategoria(Categoria.EXCURSION));
 
-        List<Catalogo> resultados = buscador.buscar(criterio);
+        List<ItemCatalogo> resultados = buscador.buscar(criterio);
 
         assertEquals(5, resultados.size());
         assertFalse(resultados.contains(excursionMuseo));
@@ -142,7 +142,7 @@ class BusquedaCatalogoTest {
                 new CriterioPorNombre("oferta")
         ));
 
-        List<Catalogo> resultados = buscador.buscar(criterio);
+        List<ItemCatalogo> resultados = buscador.buscar(criterio);
 
         assertEquals(2, resultados.size());
         assertTrue(resultados.contains(resortPlaya));
@@ -162,7 +162,7 @@ class BusquedaCatalogoTest {
                 new CriterioAnd(List.of(precioMayor15000, alojamientoOExcursion))
         );
 
-        List<Catalogo> resultados = buscador.buscar(criterio);
+        List<ItemCatalogo> resultados = buscador.buscar(criterio);
 
         assertFalse(resultados.contains(resortPlaya));
         assertTrue(resultados.contains(hotelCentral));
@@ -180,7 +180,7 @@ class BusquedaCatalogoTest {
                 new CriterioPorPrecioMaximo(25000)
         ));
 
-        List<Catalogo> resultados = buscador.buscar(criterio);
+        List<ItemCatalogo> resultados = buscador.buscar(criterio);
 
         assertEquals(1, resultados.size());
         assertTrue(resultados.contains(packEscapada));
@@ -188,7 +188,7 @@ class BusquedaCatalogoTest {
 
     @Test
     void busquedaConCriterioNuloRetornaListaVacia() {
-        List<Catalogo> resultados = buscador.buscar(null);
+        List<ItemCatalogo> resultados = buscador.buscar(null);
         assertNotNull(resultados);
         assertTrue(resultados.isEmpty());
     }

@@ -1,6 +1,5 @@
 package ar.edu.unq.po2.tp.sistemareservas;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;
@@ -23,7 +22,7 @@ class MetodoPagoTest {
     @Test
     void billeteraVirtualFlujoCompleto() {
         BilleteraVirtualValidable mockBilletera = mock(BilleteraVirtualValidable.class);
-        SistemaCatalogo mockSistema = mock(SistemaCatalogo.class);
+        Catalogo mockSistema = mock(Catalogo.class);
 
         BilleteraVirtual bv = new BilleteraVirtual(1000.0f, "5000");
         setField(bv, "billeteraVirtual", mockBilletera);
@@ -49,7 +48,7 @@ class MetodoPagoTest {
     @Test
     void tarjetaCreditoFlujoCompleto() {
         TarjetaCreditoValidable mockBanco = mock(TarjetaCreditoValidable.class);
-        SistemaCatalogo mockSistema = mock(SistemaCatalogo.class);
+        Catalogo mockSistema = mock(Catalogo.class);
 
         TarjetaCredito tc = new TarjetaCredito(2500.0f, "1234567890123456", "12/28", "123");
         setField(tc, "banco", mockBanco);
@@ -70,7 +69,7 @@ class MetodoPagoTest {
     @Test
     void transferenciaBancariaFlujoCompleto() {
         TransferenciaBancariaValidable mockCuenta = mock(TransferenciaBancariaValidable.class);
-        SistemaCatalogo mockSistema = mock(SistemaCatalogo.class);
+        Catalogo mockSistema = mock(Catalogo.class);
 
         TransferenciaBancaria tb = new TransferenciaBancaria(1500.0f, "000000310001000", "alias.banco");
         setField(tb, "cuentaDigital", mockCuenta);
@@ -89,7 +88,7 @@ class MetodoPagoTest {
 
     @Test
     void metodoPagoBaseNotificarResultado() {
-        SistemaCatalogo mockSistema = mock(SistemaCatalogo.class);
+        Catalogo mockSistema = mock(Catalogo.class);
 
         MetodoPago metodo = new MetodoPago(500.0f) {
             @Override

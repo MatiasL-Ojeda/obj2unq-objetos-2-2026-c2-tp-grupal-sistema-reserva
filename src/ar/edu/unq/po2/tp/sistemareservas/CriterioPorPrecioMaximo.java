@@ -8,7 +8,7 @@ public class CriterioPorPrecioMaximo implements Criterio {
     }
 
     @Override
-    public boolean satisface(Catalogo item) {
-        return item.getPrecioBase() <= precioMaximo;
+    public boolean satisface(ItemCatalogo item) {
+        return item.precioFinal() <= precioMaximo;
     }
 }

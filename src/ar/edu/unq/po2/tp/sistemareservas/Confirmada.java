@@ -1,14 +1,18 @@
 package ar.edu.unq.po2.tp.sistemareservas;
 
-public class Confirmada extends Reserva{
+import static ar.edu.unq.po2.tp.sistemareservas.TipoEstadoReserva.CONFIRMADA;
 
+public class Confirmada extends Reserva{
+    private final TipoEstadoReserva estadoActual = CONFIRMADA;
     @Override
-    public void checkear(Reserva r, SistemaCatalogo c) {
+    public TipoEstadoReserva getEstadoActual(){return estadoActual;}
+    @Override
+    public void checkear(Reserva r, Catalogo c) {
         c.setReserva(new EnCheckin());
     }
 
     @Override
-    public void cancelar(Reserva r, SistemaCatalogo c){
+    public void cancelar(Reserva r, Catalogo c){
         c.setReserva(new Cancelada());
     }
 }

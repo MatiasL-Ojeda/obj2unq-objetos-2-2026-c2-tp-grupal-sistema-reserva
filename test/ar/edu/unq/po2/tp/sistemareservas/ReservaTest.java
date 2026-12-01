@@ -8,15 +8,15 @@ import static org.mockito.Mockito.*;
 
 class ReservaTest {
 
-    private SistemaCatalogo mockSistema;
-    private Catalogo mockCatalogoCliente;
-    private Catalogo mockServicio;
+    private Catalogo mockSistema;
+    private ItemCatalogo mockItemCatalogoCliente;
+    private ItemCatalogo mockServicio;
 
     @BeforeEach
     void setUp() {
-        mockSistema = mock(SistemaCatalogo.class);
-        mockCatalogoCliente = mock(Catalogo.class);
-        mockServicio = mock(Catalogo.class);
+        mockSistema = mock(Catalogo.class);
+        mockItemCatalogoCliente = mock(ItemCatalogo.class);
+        mockServicio = mock(ItemCatalogo.class);
     }
 
     @Test
@@ -28,7 +28,7 @@ class ReservaTest {
         assertThrows(IllegalStateException.class, () -> base.comenzar(base, mockSistema));
         assertThrows(IllegalStateException.class, () -> base.finalizar(base, mockSistema));
         assertThrows(IllegalStateException.class, () -> base.cancelar(base, mockSistema));
-        assertThrows(IllegalStateException.class, () -> base.agregarServicio(mockCatalogoCliente, mockServicio));
+        assertThrows(IllegalStateException.class, () -> base.agregarServicio(mockItemCatalogoCliente, mockServicio));
     }
 
     @Test
@@ -41,8 +41,8 @@ class ReservaTest {
         sp.cancelar(sp, mockSistema);
         verify(mockSistema).setReserva(any(Cancelada.class));
 
-        sp.agregarServicio(mockCatalogoCliente, mockServicio);
-        verify(mockCatalogoCliente).addCatalogo(mockServicio);
+        sp.agregarServicio(mockItemCatalogoCliente, mockServicio);
+        verify(mockItemCatalogoCliente).addCatalogo(mockServicio);
     }
 
     @Test
@@ -72,7 +72,7 @@ class ReservaTest {
         assertThrows(IllegalStateException.class, () -> c.confirmar(c, mockSistema));
         assertThrows(IllegalStateException.class, () -> c.comenzar(c, mockSistema));
         assertThrows(IllegalStateException.class, () -> c.finalizar(c, mockSistema));
-        assertThrows(IllegalStateException.class, () -> c.agregarServicio(mockCatalogoCliente, mockServicio));
+        assertThrows(IllegalStateException.class, () -> c.agregarServicio(mockItemCatalogoCliente, mockServicio));
     }
 
     @Test
@@ -93,7 +93,7 @@ class ReservaTest {
         assertThrows(IllegalStateException.class, () -> ec.confirmar(ec, mockSistema));
         assertThrows(IllegalStateException.class, () -> ec.checkear(ec, mockSistema));
         assertThrows(IllegalStateException.class, () -> ec.finalizar(ec, mockSistema));
-        assertThrows(IllegalStateException.class, () -> ec.agregarServicio(mockCatalogoCliente, mockServicio));
+        assertThrows(IllegalStateException.class, () -> ec.agregarServicio(mockItemCatalogoCliente, mockServicio));
     }
 
     @Test
@@ -114,7 +114,7 @@ class ReservaTest {
         assertThrows(IllegalStateException.class, () -> ec.confirmar(ec, mockSistema));
         assertThrows(IllegalStateException.class, () -> ec.checkear(ec, mockSistema));
         assertThrows(IllegalStateException.class, () -> ec.comenzar(ec, mockSistema));
-        assertThrows(IllegalStateException.class, () -> ec.agregarServicio(mockCatalogoCliente, mockServicio));
+        assertThrows(IllegalStateException.class, () -> ec.agregarServicio(mockItemCatalogoCliente, mockServicio));
     }
 
     @Test
@@ -126,7 +126,7 @@ class ReservaTest {
         assertThrows(IllegalStateException.class, () -> f.comenzar(f, mockSistema));
         assertThrows(IllegalStateException.class, () -> f.finalizar(f, mockSistema));
         assertThrows(IllegalStateException.class, () -> f.cancelar(f, mockSistema));
-        assertThrows(IllegalStateException.class, () -> f.agregarServicio(mockCatalogoCliente, mockServicio));
+        assertThrows(IllegalStateException.class, () -> f.agregarServicio(mockItemCatalogoCliente, mockServicio));
     }
 
     @Test
@@ -138,6 +138,6 @@ class ReservaTest {
         assertThrows(IllegalStateException.class, () -> c.comenzar(c, mockSistema));
         assertThrows(IllegalStateException.class, () -> c.finalizar(c, mockSistema));
         assertThrows(IllegalStateException.class, () -> c.cancelar(c, mockSistema));
-        assertThrows(IllegalStateException.class, () -> c.agregarServicio(mockCatalogoCliente, mockServicio));
+        assertThrows(IllegalStateException.class, () -> c.agregarServicio(mockItemCatalogoCliente, mockServicio));
     }
 }
