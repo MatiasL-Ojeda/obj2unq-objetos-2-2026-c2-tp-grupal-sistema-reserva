@@ -1,23 +1,33 @@
 package ar.edu.unq.po2.tp.sistemareservas;
 
-public abstract class Reserva {
-    public void confirmar(Reserva r, SistemaCatalogo c){
-        throw new IllegalStateException("No se puede realizar esa accion en este momento.");
+import java.util.LinkedList;
+import java.util.List;
+
+public class Reserva {
+    private List<ItemCatalogo> items = new LinkedList<>();// El catálogo de los servicios elegidos por el cliente.
+    private EstadoReserva estadoActual; // El estado de la reserva del cliente.
+    private final SistemasPerifericos subsistemas;
+
+    public Reserva(SistemasPerifericos subsistemas){
+        this.estadoActual = new EstadoSolicitudPendiente();
+        this.subsistemas = subsistemas;
     }
-    public void checkear(Reserva r , SistemaCatalogo c){
-        throw new IllegalStateException("No se puede realizar esa accion en este momento.");
+    public void agregarServicicio(ItemCatalogo servicioAAgregar){
+        if (estadoActual.getTipo() == TipoEstadoReserva.SOLICITUD_PENDIENTE){
+            items.add(servicioAAgregar);
+        }
+        else {
+            throw new IllegalStateException("No se puede agregar servicios en este momento.");
+        }
     }
-    public void comenzar(Reserva r , SistemaCatalogo c){
-        throw new IllegalStateException("No se puede realizar esa accion en este momento.");
+    public void setEstadoActual(EstadoReserva r){
+        subsistemas.notificar(estadoActual, r);
+        this.estadoActual = r;
     }
-    public void finalizar(Reserva r, SistemaCatalogo c){
-        throw new IllegalStateException("No se puede realizar esa accion en este momento.");
+    public EstadoReserva getEstadoActual() {
+        return estadoActual;
     }
-    public void cancelar(Reserva r , SistemaCatalogo c){
-        throw new IllegalStateException("No se puede realizar esa accion en este momento.");
-    }
-    //Solamente se puede agregar servicios cuando el estado es Solicitud Pendiente, cualquier otro arroja una excepcion.
-    public void agregarServicio(Catalogo catalogoCliente, Catalogo servicioAAgregar){
-        throw new IllegalStateException("Ya no se puede agregar servicios");
+    public void confirmarReserva(){
+        estadoActual.confirmar(this);
     }
 }

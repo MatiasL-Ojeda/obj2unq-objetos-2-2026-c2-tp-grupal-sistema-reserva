@@ -1,64 +1,63 @@
 package ar.edu.unq.po2.tp.sistemareservas;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import java.lang.reflect.Field;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class CatalogoTest {
 
-    private void setField(Object target, String fieldName, Object value) {
-        try {
-            Field field = Catalogo.class.getDeclaredField(fieldName);
-            field.setAccessible(true);
-            field.set(target, value);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+    private SistemasPerifericos perifericos;
+    private ItemCatalogo itemCatalogo;
+    private Reserva reserva;
+
+    @BeforeEach
+    void setUp() {
+        perifericos = mock(SistemasPerifericos.class);
+        itemCatalogo = mock(ItemCatalogo.class);
+        reserva     = new Reserva(perifericos);
     }
 
     @Test
-    void gettersYPrecioFinal() {
-        Servicio s = new Servicio("Excursion Cataratas", "Iguazu Viajes", Categoria.EXCURSION, 10000.0, 20.0);
+    void notificaCuandoCambiaElEstado() {
+        EstadoReserva nuevoEstado = new EstadoConfirmada();
 
-        assertEquals("Excursion Cataratas", s.getNombre());
-        assertEquals("Iguazu Viajes", s.getProveedor());
-        assertEquals(Categoria.EXCURSION, s.getCategoria());
-        assertEquals(10000.0, s.getPrecioBase());
-        assertEquals(8000.0, s.precioFinal());
-        assertTrue(s.tieneDisponibilidad());
+        reserva.setEstadoActual(nuevoEstado);
 
-        s.setDisponibilidad(false);
-        assertFalse(s.tieneDisponibilidad());
-
-        // Test método por defecto addCatalogo que no hace nada en Servicio
-        s.addCatalogo(mock(Catalogo.class));
+        verify(perifericos).notificar(any(EstadoSolicitudPendiente.class), same(nuevoEstado));
     }
 
     @Test
-    void validarExitoso() {
-        Servicio s = new Servicio("Hotel Sol", "Hoteles SA", Categoria.ALOJAMIENTO, 5000.0, 0.0);
-        assertTrue(s.validar());
+    void actualizaElEstadoDeLaReserva() {
+        EstadoReserva nuevoEstado = new EstadoConfirmada();
+
+        reserva.setEstadoActual(nuevoEstado);
+
+        assertSame(nuevoEstado, reserva.getEstadoActual());
     }
 
     @Test
-    void validarFallaPorCodigoCero() {
-        Servicio s = new Servicio("Hotel Sol", "Hoteles SA", Categoria.ALOJAMIENTO, 5000.0, 0.0);
-        setField(s, "codigo", 0);
-        assertFalse(s.validar());
+    void confirmaReservaActualizandoEstadoAConfirmada() {
+        reserva.confirmarReserva();
+
+        assertTrue(reserva.getEstadoActual().getTipo() == TipoEstadoReserva.CONFIRMADA);
+        verify(perifericos).notificar(any(EstadoSolicitudPendiente.class), any(EstadoConfirmada.class));
     }
 
     @Test
-    void validarFallaPorNombreNulo() {
-        Servicio s = new Servicio(null, "Hoteles SA", Categoria.ALOJAMIENTO, 5000.0, 0.0);
-        assertFalse(s.validar());
+    void agregaServicioCuandoEstadoEsSolicitudPendiente() {
+        ItemCatalogo nuevoServicio = mock(ItemCatalogo.class);
+
+        reserva.agregarServicicio(nuevoServicio);
+
+        verify(itemCatalogo).addCatalogo(nuevoServicio);
     }
 
     @Test
-    void validarFallaPorNombreVacio() {
-        Servicio s = new Servicio("   ", "Hoteles SA", Categoria.ALOJAMIENTO, 5000.0, 0.0);
-        assertFalse(s.validar());
+    void lanzarExcepcionAlAgregarServicioEnEstadoConfirmada() {
+        reserva.confirmarReserva();
+        ItemCatalogo nuevoServicio = mock(ItemCatalogo.class);
+
+        assertThrows(IllegalStateException.class, () -> reserva.agregarServicicio(nuevoServicio));
     }
 }

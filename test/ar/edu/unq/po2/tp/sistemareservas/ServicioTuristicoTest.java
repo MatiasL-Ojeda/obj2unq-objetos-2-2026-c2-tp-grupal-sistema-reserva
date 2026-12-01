@@ -21,9 +21,9 @@ public class ServicioTuristicoTest {
     }
     @Test
     void testunPaqueteTuristicoSumaLosPreciosDeVariosServicios(){
-        when(s1.getPrecioBase()).thenReturn(15000.0);
-        when(s2.getPrecioBase()).thenReturn(4000.0);
-        when(s3.getPrecioBase()).thenReturn(2000.0);
+        when(s1.precioFinal()).thenReturn(15000.0);
+        when(s2.precioFinal()).thenReturn(4000.0);
+        when(s3.precioFinal()).thenReturn(2000.0);
 
         this.peu.addCatalogo(s1);
         this.peu.addCatalogo(s2);

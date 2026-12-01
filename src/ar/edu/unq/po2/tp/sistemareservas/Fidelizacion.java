@@ -11,8 +11,8 @@ public class Fidelizacion extends Subsistemas{
     }
 
     @Override
-    public void upDate(String direccionDestino, Reserva estadoAnterior, Reserva nuevoEstado){
-        if (this.SonDistintos(estadoAnterior, nuevoEstado) && nuevoEstado instanceof Cancelada ){ // confirmo si el nuevoEstado es una instancia de Cancelada.
+    public void upDate(String direccionDestino, EstadoReserva estadoAnterior, EstadoReserva nuevoEstado){
+        if (this.SonDistintos(estadoAnterior, nuevoEstado) && nuevoEstado.getTipo() == TipoEstadoReserva.CANCELADA){ // confirmo si el nuevoEstado es una instancia de Cancelada.
             remitente.enviarMail(direccionDestino,
                                 "Cancelación",
                                 "Su reserva fue cancelada, le pfrecemos un cupon de descuento del 5% en su proxima reserva.",

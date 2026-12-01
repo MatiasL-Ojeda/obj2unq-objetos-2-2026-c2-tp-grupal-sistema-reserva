@@ -8,7 +8,7 @@ public class CriterioPorNombre implements Criterio {
     }
 
     @Override
-    public boolean satisface(Catalogo item) {
+    public boolean satisface(ItemCatalogo item) {
         if (item == null || item.getNombre() == null || this.texto == null) {
             return false;
         }

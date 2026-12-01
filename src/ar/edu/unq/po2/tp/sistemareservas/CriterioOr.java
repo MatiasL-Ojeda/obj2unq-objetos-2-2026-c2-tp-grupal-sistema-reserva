@@ -11,7 +11,7 @@ public class CriterioOr implements Criterio {
     }
 
     @Override
-    public boolean satisface(Catalogo item) {
+    public boolean satisface(ItemCatalogo item) {
         return criterios.stream().anyMatch(c -> c.satisface(item));
     }
 }

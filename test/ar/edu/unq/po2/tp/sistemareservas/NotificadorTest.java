@@ -20,8 +20,8 @@ class NotificadorTest {
     @Test
     void enviaMailCuandoLaReservaEsConfirmada() {
         notificador.upDate("cliente@gmail.com",
-                            new SolicitudPendiente(),
-                            new Confirmada());
+                            new EstadoSolicitudPendiente(),
+                            new EstadoConfirmada());
 
         verify(remitente).enviarMail(eq("cliente@gmail.com"),
                                      eq("Su reserva fue confirmada"),
@@ -32,8 +32,8 @@ class NotificadorTest {
     @Test
     void enviaMailCuandoLaReservaEstaEnCurso() {
         notificador.upDate("cliente@gmail.com",
-                            new Confirmada(),
-                            new EnCurso());
+                            new EstadoConfirmada(),
+                            new EstadoEnCurso());
 
         verify(remitente).enviarMail(eq("cliente@gmail.com"),
                                      eq("Reserva en curso"),
@@ -44,8 +44,8 @@ class NotificadorTest {
     @Test
     void enviaMailCuandoLaReservaFinaliza() {
         notificador.upDate("cliente@gmail.com",
-                            new EnCurso(),
-                            new Finalizada());
+                            new EstadoEnCurso(),
+                            new EstadoFinalizada());
 
         verify(remitente).enviarMail(eq("cliente@gmail.com"),
                                      eq("Finalización de reserva"),
@@ -56,15 +56,15 @@ class NotificadorTest {
     @Test
     void noEnviaMailCuandoLaReservaEsCancelada() {
         notificador.upDate("cliente@gmail.com",
-                            new Confirmada(),
-                            new Cancelada());
+                            new EstadoConfirmada(),
+                            new EstadoCancelada());
 
         verifyNoInteractions(remitente);
     }
 
     @Test
     void noEnviaMailCuandoLosEstadosSonElMismoObjeto() {
-        Reserva estado = new Confirmada();
+        EstadoReserva estado = new EstadoConfirmada();
 
         notificador.upDate("cliente@gmail.com", estado, estado);
 

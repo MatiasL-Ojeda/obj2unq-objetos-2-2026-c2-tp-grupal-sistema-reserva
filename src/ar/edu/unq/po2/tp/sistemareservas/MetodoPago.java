@@ -1,15 +1,14 @@
 package ar.edu.unq.po2.tp.sistemareservas;
 
 public abstract class MetodoPago {
-    private float montoAPagar;
+    private final float montoAPagar;
     public MetodoPago(float montoAPagar){
         this.montoAPagar = montoAPagar;
     }
     public abstract void validarDatos();
     public abstract void reservarFondos();
     public abstract void ejecutarTransaccion();
-    public void notificarResultado(SistemaCatalogo c){
-
-        c.confirmarReserva();
+    public void notificarResultado(Reserva r){
+        r.confirmarReserva();
     }
 }

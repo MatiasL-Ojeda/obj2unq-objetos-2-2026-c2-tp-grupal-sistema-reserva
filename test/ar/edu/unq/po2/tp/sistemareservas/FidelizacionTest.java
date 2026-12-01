@@ -25,8 +25,8 @@ class FidelizacionTest {
         when(generador.generarCupon(5)).thenReturn(cupon);
 
         fidelizacion.upDate("cliente@gmail.com",
-                            new Confirmada(),
-                            new Cancelada());
+                            new EstadoConfirmada(),
+                            new EstadoCancelada());
 
         verify(generador).generarCupon(5);
 
@@ -39,8 +39,8 @@ class FidelizacionTest {
     @Test
     void noGeneraCuponCuandoLaReservaNoSeCancela() {
         fidelizacion.upDate("cliente@gmail.com",
-                            new Confirmada(),
-                            new EnCurso());
+                            new EstadoConfirmada(),
+                            new EstadoEnCurso());
 
         verifyNoInteractions(generador);
         verifyNoInteractions(remitente);
@@ -48,7 +48,7 @@ class FidelizacionTest {
 
     @Test
     void noGeneraCuponCuandoNoCambiaElEstado() {
-        Reserva estado = new Cancelada();
+        EstadoReserva estado = new EstadoCancelada();
 
         fidelizacion.upDate("cliente@gmail.com", estado, estado);
 
