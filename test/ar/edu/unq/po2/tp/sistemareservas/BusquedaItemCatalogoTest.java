@@ -26,8 +26,8 @@ class BusquedaItemCatalogoTest {
         hotelOferta = new Servicio("Hotel Oferta Especial", "Posadas SA", Categoria.ALOJAMIENTO, 12000, 0);
 
         packEscapada = new PaqueteTuristico("Pack Escapada Urbana", "Agencia", Categoria.PAQUETE, 10);
-        packEscapada.addCatalogo(hotelCentral);
-        packEscapada.addCatalogo(excursionMuseo);
+        packEscapada.addItemCatalogo(hotelCentral);
+        packEscapada.addItemCatalogo(excursionMuseo);
 
         buscador = new BuscadorDeCatalogo();
         buscador.agregarItem(hotelCentral);

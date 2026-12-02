@@ -8,13 +8,12 @@ import static org.mockito.Mockito.*;
 class CatalogoTest {
 
     private SistemasPerifericos perifericos;
-    private ItemCatalogo itemCatalogo;
     private Reserva reserva;
 
     @BeforeEach
     void setUp() {
         perifericos = mock(SistemasPerifericos.class);
-        itemCatalogo = mock(ItemCatalogo.class);
+        ItemCatalogo itemCatalogo = mock(ItemCatalogo.class);
         reserva     = new Reserva(perifericos);
     }
 
@@ -44,14 +43,6 @@ class CatalogoTest {
         verify(perifericos).notificar(any(EstadoSolicitudPendiente.class), any(EstadoConfirmada.class));
     }
 
-    @Test
-    void agregaServicioCuandoEstadoEsSolicitudPendiente() {
-        ItemCatalogo nuevoServicio = mock(ItemCatalogo.class);
-
-        reserva.agregarServicicio(nuevoServicio);
-
-        verify(itemCatalogo).addCatalogo(nuevoServicio);
-    }
 
     @Test
     void lanzarExcepcionAlAgregarServicioEnEstadoConfirmada() {

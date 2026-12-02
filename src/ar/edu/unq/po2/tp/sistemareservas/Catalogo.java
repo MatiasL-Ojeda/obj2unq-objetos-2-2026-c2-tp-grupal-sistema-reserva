@@ -6,7 +6,7 @@ import java.util.List;
 public class Catalogo {
     private final List<ItemCatalogo> items = new LinkedList<>() {
     }; // El catálogo de los servicios elegidos por el cliente.
-    public void agregarServicicio(ItemCatalogo servicioAAgregar){
+    public void agregarServicio(ItemCatalogo servicioAAgregar){
         if (servicioAAgregar == null){
             throw new IllegalArgumentException("No se puede agregar un item nulo.");
         }
