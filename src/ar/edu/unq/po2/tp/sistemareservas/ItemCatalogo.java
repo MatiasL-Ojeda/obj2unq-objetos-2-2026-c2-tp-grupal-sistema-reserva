@@ -33,7 +33,6 @@ public abstract class ItemCatalogo {
     public int getCodigo(){return codigo;}
     public boolean tieneDisponibilidad(){return disponible;}
     public void setDisponibilidad(boolean disponible){this.disponible = disponible;}
-
     //Valida todos los atributos dinamicos y fijos obligatorios
     public boolean validar(){
         // El codigo no puede ser menor a 1, por lo que igualarlo a 0 comprueba que no se le dio un valor.
@@ -47,5 +46,4 @@ public abstract class ItemCatalogo {
         //Verifica la validez de todos los atributos dinamicos definidos.
         return atributosDefinidos.stream().allMatch(AtributoDefinido::esValido);
     }
-    public void addCatalogo(ItemCatalogo c){}
 }

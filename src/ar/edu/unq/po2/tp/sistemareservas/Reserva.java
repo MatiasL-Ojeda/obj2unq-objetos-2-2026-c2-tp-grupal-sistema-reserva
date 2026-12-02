@@ -4,7 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class Reserva {
-    private List<ItemCatalogo> items = new LinkedList<>();// El catálogo de los servicios elegidos por el cliente.
+    private final List<ItemCatalogo> items = new LinkedList<>();// El catálogo de los servicios elegidos por el cliente.
     private EstadoReserva estadoActual; // El estado de la reserva del cliente.
     private final SistemasPerifericos subsistemas;
 
@@ -24,10 +24,13 @@ public class Reserva {
         subsistemas.notificar(estadoActual, r);
         this.estadoActual = r;
     }
+    public List<ItemCatalogo> getItems(){return items;}
     public EstadoReserva getEstadoActual() {
         return estadoActual;
     }
-    public void confirmarReserva(){
-        estadoActual.confirmar(this);
-    }
+    public void confirmarReserva(){estadoActual.confirmar(this);}
+    public void cancelarReserva(){estadoActual.cancelar(this);}
+    public void checkearReserva(){estadoActual.checkear(this);}
+    public void comenzarReserva(){estadoActual.comenzar(this);}
+    public void finalizarReserva(){estadoActual.finalizar(this);}
 }

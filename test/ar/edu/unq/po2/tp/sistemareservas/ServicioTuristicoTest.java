@@ -25,9 +25,9 @@ public class ServicioTuristicoTest {
         when(s2.precioFinal()).thenReturn(4000.0);
         when(s3.precioFinal()).thenReturn(2000.0);
 
-        this.peu.addCatalogo(s1);
-        this.peu.addCatalogo(s2);
-        this.peu.addCatalogo(s3);
+        this.peu.addItemCatalogo(s1);
+        this.peu.addItemCatalogo(s2);
+        this.peu.addItemCatalogo(s3);
 
         double precioFinal = this.peu.precioFinal();
 

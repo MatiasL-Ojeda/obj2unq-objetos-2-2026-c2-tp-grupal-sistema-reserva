@@ -13,6 +13,7 @@ public class EstadoConfirmada extends EstadoReserva {
 
     @Override
     public void cancelar(Reserva r){
+
         r.setEstadoActual(new EstadoCancelada());
     }
 }

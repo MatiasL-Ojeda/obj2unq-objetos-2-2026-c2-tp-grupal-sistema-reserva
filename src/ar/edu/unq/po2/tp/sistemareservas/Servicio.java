@@ -11,5 +11,4 @@ public class Servicio extends ItemCatalogo {
     public double precioFinal(){
         return this.precioBase * (100 - this.descuento) / 100;
     }
-    public void setPrecioBase(double precioBase){this.precioBase = precioBase;}
 }
