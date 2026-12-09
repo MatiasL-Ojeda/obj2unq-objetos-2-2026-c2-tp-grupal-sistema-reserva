@@ -27,8 +27,8 @@ class ReportesTest {
         trasladoAeropuerto = new Servicio("Traslado Aeropuerto-Hotel", "Transfers VIP", Categoria.ALQUILERAUTO, 2000, 0);
 
         packEscapada = new PaqueteTuristico("Pack Escapada Urbana", "Agencia Central", Categoria.PAQUETE, 10);
-        packEscapada.addCatalogo(hotelCentral);
-        packEscapada.addCatalogo(excursionMuseo);
+        packEscapada.addItemCatalogo(hotelCentral);
+        packEscapada.addItemCatalogo(excursionMuseo);
 
         exportadorTexto = new ExportadorTextoPlano();
         exportadorCsv = new ExportadorCSV();

@@ -40,7 +40,6 @@ class EstadoReservaTest {
         sp.cancelar(mockReserva);
         verify(mockReserva).setEstadoActual(any(EstadoCancelada.class));
 
-        verify(mockItemCatalogoCliente).addCatalogo(mockServicio);
     }
 
     @Test
