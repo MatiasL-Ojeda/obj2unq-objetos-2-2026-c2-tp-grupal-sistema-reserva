@@ -49,6 +49,6 @@ class CatalogoTest {
         reserva.confirmarReserva();
         ItemCatalogo nuevoServicio = mock(ItemCatalogo.class);
 
-        assertThrows(IllegalStateException.class, () -> reserva.agregarServicicio(nuevoServicio));
+        assertThrows(IllegalStateException.class, () -> reserva.agregarServicio(nuevoServicio));
     }
 }

@@ -11,25 +11,25 @@ import static org.mockito.Mockito.*;
 
 class ReservaTest {
 
-    @Mock
     private SistemasPerifericos subsistemas;
 
-    @Mock
     private ItemCatalogo item1;
 
-    @Mock
     private ItemCatalogo item2;
 
-    @Mock
     private EstadoReserva estadoMock;
 
-    @Mock
     private EstadoReserva nuevoEstadoMock;
 
     private Reserva reserva;
 
     @BeforeEach
     void setUp() {
+        item1 = mock(ItemCatalogo.class);
+        item2 = mock(ItemCatalogo.class);
+        estadoMock = mock(EstadoReserva.class);
+        nuevoEstadoMock = mock(EstadoReserva.class);
+        subsistemas = mock(SistemasPerifericos.class);
         reserva = new Reserva(subsistemas);
     }
 
@@ -41,9 +41,9 @@ class ReservaTest {
     }
 
     @Test
-    void agregarServicicio_cuandoEstadoEsSolicitudPendiente_debeAgregarItem() {
-        reserva.agregarServicicio(item1);
-        reserva.agregarServicicio(item2);
+    void agregarServicio_cuandoEstadoEsSolicitudPendiente_debeAgregarItem() {
+        reserva.agregarServicio(item1);
+        reserva.agregarServicio(item2);
 
         List<ItemCatalogo> items = reserva.getItems();
         assertEquals(2, items.size());
@@ -51,13 +51,13 @@ class ReservaTest {
     }
 
     @Test
-    void agregarServicicio_cuandoEstadoNoEsSolicitudPendiente_debeLanzarExcepcion() {
+    void agregarServicio_cuandoEstadoNoEsSolicitudPendiente_debeLanzarExcepcion() {
         when(estadoMock.getTipo()).thenReturn(TipoEstadoReserva.CONFIRMADA);
         reserva.setEstadoActual(estadoMock);
 
         IllegalStateException ex = assertThrows(
                 IllegalStateException.class,
-                () -> reserva.agregarServicicio(item1)
+                () -> reserva.agregarServicio(item1)
         );
 
         assertEquals("No se puede agregar servicios en este momento.", ex.getMessage());

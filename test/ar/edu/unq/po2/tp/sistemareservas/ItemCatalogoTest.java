@@ -27,15 +27,11 @@ class ItemCatalogoTest {
         assertEquals("Excursion Cataratas", s.getNombre());
         assertEquals("Iguazu Viajes", s.getProveedor());
         assertEquals(Categoria.EXCURSION, s.getCategoria());
-        assertEquals(10000.0, s.precioFinal());
         assertEquals(8000.0, s.precioFinal());
         assertTrue(s.tieneDisponibilidad());
 
         s.setDisponibilidad(false);
         assertFalse(s.tieneDisponibilidad());
-
-        // Test método por defecto addCatalogo que no hace nada en Servicio
-        s.addCatalogo(mock(ItemCatalogo.class));
     }
 
     @Test

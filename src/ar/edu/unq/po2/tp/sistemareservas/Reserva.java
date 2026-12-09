@@ -12,7 +12,7 @@ public class Reserva {
         this.estadoActual = new EstadoSolicitudPendiente();
         this.subsistemas = subsistemas;
     }
-    public void agregarServicicio(ItemCatalogo servicioAAgregar){
+    public void agregarServicio(ItemCatalogo servicioAAgregar){
         if (estadoActual.getTipo() == TipoEstadoReserva.SOLICITUD_PENDIENTE){
             items.add(servicioAAgregar);
         }
@@ -20,9 +20,9 @@ public class Reserva {
             throw new IllegalStateException("No se puede agregar servicios en este momento.");
         }
     }
-    public void setEstadoActual(EstadoReserva r){
-        subsistemas.notificar(estadoActual, r);
-        this.estadoActual = r;
+    public void setEstadoActual(EstadoReserva er){
+        subsistemas.notificar(estadoActual, er);
+        this.estadoActual = er;
     }
     public List<ItemCatalogo> getItems(){return items;}
     public EstadoReserva getEstadoActual() {

@@ -10,7 +10,7 @@ public class PaqueteTuristico extends ItemCatalogo {
     }
     @Override
     public double precioFinal(){
-        return contenidoPaquete.stream().mapToDouble(ItemCatalogo::precioFinal).sum();
+        return contenidoPaquete.stream().mapToDouble(ItemCatalogo::precioFinal).sum() * (1 - descuento/100);
     }
     public void addItemCatalogo(ItemCatalogo c){
         this.contenidoPaquete.add(c);
