@@ -1,12 +1,19 @@
 package ar.edu.unq.po2.tp.sistemareservas;
 
-import static ar.edu.unq.po2.tp.sistemareservas.TipoDeAtributo.NUMERICO;
+public class ValorAtributoNumerico implements ValorAtributo{
+    private final Number valor;
 
-public class ValorAtributoNumerico extends ValorAtributo{
-    private int numero;
+    public ValorAtributoNumerico(Number valor) {
+        this.valor = valor;
+    }
 
     @Override
-    public boolean validez(TipoDeAtributo tda){
-        return tda == NUMERICO;
+    public boolean esCompatibleCon(TipoAtributo tipo) {
+        return tipo.validarNumero(valor);
+    }
+
+    @Override
+    public Object valorCrudo() {
+        return valor;
     }
 }
