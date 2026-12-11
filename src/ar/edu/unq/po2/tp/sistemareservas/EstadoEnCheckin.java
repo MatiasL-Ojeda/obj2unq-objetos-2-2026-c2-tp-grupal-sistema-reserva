@@ -10,7 +10,7 @@ public class EstadoEnCheckin extends EstadoReserva {
         r.setEstadoActual(new EstadoCancelada());
     }
     @Override
-    public void notificarSubsistema(ObservadorEstadoReserva subsistema, String mail){
+    public void notificarSubsistema(Subsistema subsistema, String mail){
         subsistema.reservaEnCheckin(mail);
     }
 }

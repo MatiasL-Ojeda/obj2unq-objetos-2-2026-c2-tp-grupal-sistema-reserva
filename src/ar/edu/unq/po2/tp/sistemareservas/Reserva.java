@@ -6,11 +6,11 @@ import java.util.Set;
 
 public class Reserva {
     private final Cliente cliente;
-    private final Set<ObservadorEstadoReserva> subsistemas;
+    private final Set<Subsistema> subsistemas;
     private final List<ItemCatalogo> items = new LinkedList<>();// El catálogo de los servicios elegidos por el cliente.
     private EstadoReserva estadoActual; // El estado de la reserva del cliente.
 
-    public Reserva(Cliente cliente, Set<ObservadorEstadoReserva> subsistemas){
+    public Reserva(Cliente cliente, Set<Subsistema> subsistemas){
         this.cliente = cliente;
         this.estadoActual = new EstadoSolicitudPendiente();
         this.subsistemas = subsistemas;

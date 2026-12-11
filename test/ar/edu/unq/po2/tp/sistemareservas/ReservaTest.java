@@ -2,8 +2,6 @@ package ar.edu.unq.po2.tp.sistemareservas;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.InOrder;
-import org.mockito.Mock;
 
 import java.util.HashSet;
 import java.util.List;
@@ -14,7 +12,7 @@ import static org.mockito.Mockito.*;
 
 class ReservaTest {
 
-    private Set<ObservadorEstadoReserva> subsistemas;
+    private Set<Subsistema> subsistemas;
 
     private Cliente cliente;
 
@@ -24,12 +22,10 @@ class ReservaTest {
 
     private EstadoReserva estadoMock;
 
-    private EstadoReserva nuevoEstadoMock;
-
     private Reserva reserva;
 
-    private ObservadorEstadoReserva subsistema1;
-    private ObservadorEstadoReserva subsistema2;
+    private Subsistema subsistema1;
+    private Subsistema subsistema2;
     @BeforeEach
     void setUp() {
         subsistema1 = mock(Subsistema.class);
@@ -38,7 +34,6 @@ class ReservaTest {
         item1 = mock(ItemCatalogo.class);
         item2 = mock(ItemCatalogo.class);
         estadoMock = mock(EstadoReserva.class);
-        nuevoEstadoMock = mock(EstadoReserva.class);
         cliente = mock(Cliente.class);
         reserva = new Reserva(cliente, subsistemas);
         subsistemas.add(subsistema1);

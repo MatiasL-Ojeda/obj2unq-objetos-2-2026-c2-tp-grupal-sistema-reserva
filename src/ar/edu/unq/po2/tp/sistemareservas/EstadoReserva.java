@@ -19,5 +19,5 @@ public abstract class EstadoReserva{
     public void agregarServicio(Reserva reserva, ItemCatalogo item){
         throw new OperacionReservaInvalidaException("No se puede realizar esa accion en este momento.");
     }
-    public abstract void notificarSubsistema(ObservadorEstadoReserva subsistema, String mail);
+    public abstract void notificarSubsistema(Subsistema subsistema, String mail);
 }

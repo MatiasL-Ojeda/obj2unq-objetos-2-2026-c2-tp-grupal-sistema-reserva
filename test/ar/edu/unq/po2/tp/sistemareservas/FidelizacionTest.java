@@ -20,13 +20,11 @@ class FidelizacionTest {
 
     @Test
     void generaCuponDelCincoPorCientoCuandoSeCancelaLaReserva() {
-        Cupon cupon = new Cupon();
+        Cupon cupon = mock(Cupon.class);
 
         when(generador.generarCupon(5)).thenReturn(cupon);
 
-        fidelizacion.upDate("cliente@gmail.com",
-                            new EstadoConfirmada(),
-                            new EstadoCancelada());
+        fidelizacion.reservaCancelada("cliente@gmail.com");
 
         verify(generador).generarCupon(5);
 
@@ -36,23 +34,4 @@ class FidelizacionTest {
                                      same(cupon));
     }
 
-    @Test
-    void noGeneraCuponCuandoLaReservaNoSeCancela() {
-        fidelizacion.upDate("cliente@gmail.com",
-                            new EstadoConfirmada(),
-                            new EstadoEnCurso());
-
-        verifyNoInteractions(generador);
-        verifyNoInteractions(remitente);
-    }
-
-    @Test
-    void noGeneraCuponCuandoNoCambiaElEstado() {
-        EstadoReserva estado = new EstadoCancelada();
-
-        fidelizacion.upDate("cliente@gmail.com", estado, estado);
-
-        verifyNoInteractions(generador);
-        verifyNoInteractions(remitente);
-    }
 }
