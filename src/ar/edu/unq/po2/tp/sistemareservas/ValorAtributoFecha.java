@@ -15,7 +15,7 @@ public class ValorAtributoFecha implements ValorAtributo{
     }
 
     @Override
-    public Object valorCrudo() {
+    public Object valorDelAtributo() {
         return valor;
     }
 }

@@ -13,7 +13,7 @@ public class ValorAtributoTexto implements ValorAtributo{
     }
 
     @Override
-    public Object valorCrudo() {
+    public Object valorDelAtributo() {
         return valor;
     }
 }
