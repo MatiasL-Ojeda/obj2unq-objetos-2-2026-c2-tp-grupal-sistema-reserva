@@ -4,14 +4,19 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
 import org.mockito.Mock;
+
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class ReservaTest {
 
-    private SistemasPerifericos subsistemas;
+    private Set<ObservadorEstadoReserva> subsistemas;
+
+    private Cliente cliente;
 
     private ItemCatalogo item1;
 
@@ -23,20 +28,27 @@ class ReservaTest {
 
     private Reserva reserva;
 
+    private ObservadorEstadoReserva subsistema1;
+    private ObservadorEstadoReserva subsistema2;
     @BeforeEach
     void setUp() {
+        subsistema1 = mock(Subsistema.class);
+        subsistema2 = mock(Subsistema.class);
+        subsistemas = new HashSet<>();
         item1 = mock(ItemCatalogo.class);
         item2 = mock(ItemCatalogo.class);
         estadoMock = mock(EstadoReserva.class);
         nuevoEstadoMock = mock(EstadoReserva.class);
-        subsistemas = mock(SistemasPerifericos.class);
-        reserva = new Reserva(subsistemas);
+        cliente = mock(Cliente.class);
+        reserva = new Reserva(cliente, subsistemas);
+        subsistemas.add(subsistema1);
+        subsistemas.add(subsistema2);
+        when(cliente.Correo()).thenReturn("mailDePrueba@mail.com");
     }
 
     @Test
     void constructor_debeIniciarEnSolicitudPendienteConListaVacia() {
         assertInstanceOf(EstadoSolicitudPendiente.class, reserva.getEstadoActual());
-        assertEquals(TipoEstadoReserva.SOLICITUD_PENDIENTE, reserva.getEstadoActual().getTipo());
         assertTrue(reserva.getItems().isEmpty());
     }
 
@@ -52,28 +64,24 @@ class ReservaTest {
 
     @Test
     void agregarServicio_cuandoEstadoNoEsSolicitudPendiente_debeLanzarExcepcion() {
-        when(estadoMock.getTipo()).thenReturn(TipoEstadoReserva.CONFIRMADA);
-        reserva.setEstadoActual(estadoMock);
+        reserva.setEstadoActual(new EstadoCancelada());
 
-        IllegalStateException ex = assertThrows(
-                IllegalStateException.class,
+        OperacionReservaInvalidaException ex = assertThrows(
+                OperacionReservaInvalidaException.class,
                 () -> reserva.agregarServicio(item1)
         );
 
-        assertEquals("No se puede agregar servicios en este momento.", ex.getMessage());
+        assertEquals("No se puede realizar esa accion en este momento.", ex.getMessage());
         assertTrue(reserva.getItems().isEmpty());
     }
 
     @Test
-    void setEstadoActual_debeNotificarSubsistemasYActualizarEstado() {
-        EstadoReserva estadoInicial = reserva.getEstadoActual();
+    void cambiarEstadoNotificaSubsistemas() {
+        EstadoReserva nuevoEstado = new EstadoConfirmada();
+        String mail = "mailDePrueba@mail.com";
+        reserva.setEstadoActual(nuevoEstado);
 
-        reserva.setEstadoActual(nuevoEstadoMock);
-
-        InOrder inOrder = inOrder(subsistemas);
-        inOrder.verify(subsistemas).notificar(estadoInicial, nuevoEstadoMock);
-        inOrder.verifyNoMoreInteractions();
-        assertSame(nuevoEstadoMock, reserva.getEstadoActual());
+        verify(subsistema1).reservaConfirmada(mail);
     }
 
     @Test

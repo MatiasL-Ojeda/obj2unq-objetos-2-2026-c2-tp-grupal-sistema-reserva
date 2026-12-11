@@ -11,19 +11,19 @@ class SistemasPerifericosTest {
 
     private MetodoPago metodoPago;
     private Cliente cliente;
-    private Subsistemas sub1;
-    private Subsistemas sub2;
+    private Subsistema sub1;
+    private Subsistema sub2;
     private SistemasPerifericos sistema;
-
+    private MailSender remitente;
     @BeforeEach
     void setUp() {
         metodoPago = mock(MetodoPago.class);
         cliente = new Cliente(metodoPago, "cliente@gmail.com");
+        remitente = mock(MailSender.class);
+        sub1 = mock(Subsistema.class);
+        sub2 = mock(Subsistema.class);
 
-        sub1 = mock(Subsistemas.class);
-        sub2 = mock(Subsistemas.class);
-
-        Set<Subsistemas> subsistemas = new HashSet<>();
+        Set<Subsistema> subsistemas = new HashSet<>();
         subsistemas.add(sub1);
         subsistemas.add(sub2);
 
@@ -43,9 +43,9 @@ class SistemasPerifericosTest {
 
     @Test
     void agregaUnSubsistema() {
-        Subsistemas sub3 = mock(Subsistemas.class);
+        Subsistema sub3 = mock(Subsistema.class);
 
-        sistema.add(sub3);
+        sistema.agregarSubsistema(sub3);
         sistema.notificar(mock(EstadoReserva.class), mock(EstadoReserva.class));
 
         verify(sub3).upDate(anyString(), any(), any());
@@ -53,7 +53,7 @@ class SistemasPerifericosTest {
 
     @Test
     void eliminaUnSubsistema() {
-        sistema.delete(sub1);
+        sistema.eliminarSubsistema(sub1);
 
         sistema.notificar(mock(EstadoReserva.class), mock(EstadoReserva.class));
 
@@ -70,7 +70,7 @@ class SistemasPerifericosTest {
 
     @Test
     void subsistemasMetodosBase() {
-        Subsistemas subBase = new Subsistemas() {};
+        Subsistema subBase = new Subsistema(remitente) {};
         EstadoReserva r1 = mock(EstadoReserva.class);
         EstadoReserva r2 = mock(EstadoReserva.class);
 
