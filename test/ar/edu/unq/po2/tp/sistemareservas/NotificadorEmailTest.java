@@ -4,17 +4,17 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 
-class NotificadorTest {
+class NotificadorEmailTest {
 
     private MailSender remitente;
-    private Notificador notificador;
+    private NotificadorEmail notificador;
     private Object adjunto;
 
     @BeforeEach
     void setUp() {
         remitente   = mock(MailSender.class);
         adjunto     = new Object();
-        notificador = new Notificador(remitente, adjunto);
+        notificador = new NotificadorEmail(remitente, adjunto);
     }
 
     @Test

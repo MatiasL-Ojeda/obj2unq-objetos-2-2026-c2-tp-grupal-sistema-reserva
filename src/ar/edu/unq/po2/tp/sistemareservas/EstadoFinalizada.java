@@ -1,9 +1,8 @@
 package ar.edu.unq.po2.tp.sistemareservas;
 
-import static ar.edu.unq.po2.tp.sistemareservas.TipoEstadoReserva.FINALIZADA;
-
-public class EstadoFinalizada extends EstadoReserva {
-    private final TipoEstadoReserva tipo = FINALIZADA;
+public class EstadoFinalizada extends EstadoReserva{
     @Override
-    public TipoEstadoReserva getTipo(){return tipo;}
+    public void notificarSubsistema(ObservadorEstadoReserva subsistema, String mail){
+        subsistema.reservaFinalizada(mail);
+    }
 }
