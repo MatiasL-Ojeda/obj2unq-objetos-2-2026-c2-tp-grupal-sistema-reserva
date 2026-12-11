@@ -12,7 +12,7 @@ public abstract class ItemCatalogo {
     protected Categoria categoria;   // Categoria del servicio/paquete
     protected double descuento;      // El porcentaje de descuento.
     protected boolean disponible = true;
-    protected List<AtributoDefinido> atributosDefinidos = new LinkedList<>(); // Lista de atributos dinamicos definidos.
+    protected List<AtributoDinamico> atributosDefinidos = new LinkedList<>(); // Lista de atributos dinamicos definidos.
 
     public ItemCatalogo(String nombre, String proveedor, Categoria categoria, double descuento){
         this.codigo = this.getGeneradorId();
@@ -44,6 +44,6 @@ public abstract class ItemCatalogo {
             return false;
         }
         //Verifica la validez de todos los atributos dinamicos definidos.
-        return atributosDefinidos.stream().allMatch(AtributoDefinido::esValido);
+        return atributosDefinidos.stream().allMatch(AtributoDinamico::esValido);
     }
 }

@@ -10,6 +10,7 @@ import static org.mockito.Mockito.*;
 
 class ItemCatalogoTest {
 
+
     private void setField(Object target, String fieldName, Object value) {
         try {
             Field field = ItemCatalogo.class.getDeclaredField(fieldName);
@@ -61,20 +62,20 @@ class ItemCatalogoTest {
 
     @Test
     @SuppressWarnings("unchecked")
-    void validarConAtributosDefinidos() throws Exception {
+    void validarConAtributosDinamicos() throws Exception {
         Servicio s = new Servicio("Hotel Sol", "Hoteles SA", Categoria.ALOJAMIENTO, 5000.0, 0.0);
 
         Field field = ItemCatalogo.class.getDeclaredField("atributosDefinidos");
         field.setAccessible(true);
-        List<AtributoDefinido> lista = (List<AtributoDefinido>) field.get(s);
+        List<AtributoDinamico> lista = (List<AtributoDinamico>) field.get(s);
 
-        AtributoDefinido attrValido = mock(AtributoDefinido.class);
+        AtributoDinamico attrValido = mock(AtributoDinamico.class);
         when(attrValido.esValido()).thenReturn(true);
         lista.add(attrValido);
 
         assertTrue(s.validar());
 
-        AtributoDefinido attrInvalido = mock(AtributoDefinido.class);
+        AtributoDinamico attrInvalido = mock(AtributoDinamico.class);
         when(attrInvalido.esValido()).thenReturn(false);
         lista.add(attrInvalido);
 

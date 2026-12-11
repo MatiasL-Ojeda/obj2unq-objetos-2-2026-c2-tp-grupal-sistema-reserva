@@ -8,25 +8,42 @@ package ar.edu.unq.po2.tp.sistemareservas;
     por lo que cree esta clase que representa al atributo dinamico
 */
 public class AtributoDinamico {
-    private final String nombreAtributo;
-    private boolean obligatoriedad;
-    private final TipoDeAtributo tipo;
+    private final String nombre;
+    private final boolean obligatorio;
+    private final TipoAtributo tipo;
+    private ValorAtributo valor;
 
-    public AtributoDinamico(String nombreAtributo, boolean obligatoriedad, TipoDeAtributo tipo){
-        this.nombreAtributo = nombreAtributo;
-        this.obligatoriedad = obligatoriedad;
-        this.tipo = tipo;
+    public AtributoDinamico(String nombre, boolean obligatorio, TipoAtributo tipo) {
+        this.nombre = validarNombre(nombre);
+        this.obligatorio = obligatorio;
+        this.tipo = validarTipo(tipo);
+    }
+    private String validarNombre(String nombre) {
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre del atributo no puede ser nulo o vacío");
+        }
+        return nombre;
     }
 
-    public String getNombreAtributo() {
-        return nombreAtributo;
-    }
-    public void setObligatoriedad(boolean obligatoriedad){this.obligatoriedad = obligatoriedad;}
-    public boolean getObligatoriedad(){
-        return obligatoriedad;
-    }
-
-    public TipoDeAtributo getTipo() {
+    private TipoAtributo validarTipo(TipoAtributo tipo) {
+        if (tipo == null) {
+            throw new IllegalArgumentException("El tipo del atributo no puede ser nulo");
+        }
         return tipo;
+    }
+    public void asignarValor(ValorAtributo nuevoValor) {
+        if (nuevoValor != null && !nuevoValor.esCompatibleCon(tipo)) {
+            throw new IllegalArgumentException(
+                    "El valor no coincide con el tipo del atributo " + nombre
+            );
+        }
+        this.valor = nuevoValor;
+    }
+
+    public boolean esValido() {
+        if (obligatorio && valor == null) {
+            return false;
+        }
+        return valor == null || valor.esCompatibleCon(tipo);
     }
 }
