@@ -1,12 +1,18 @@
 package ar.edu.unq.po2.tp.sistemareservas;
 
-import static ar.edu.unq.po2.tp.sistemareservas.TipoDeAtributo.TEXTO;
-
-public class ValorAtributoTexto extends ValorAtributo{
+public class ValorAtributoTexto extends ValorAtributo {
     private String texto;
 
+    public ValorAtributoTexto(String texto) {
+        this.texto = texto;
+    }
     @Override
-    public boolean validez(TipoDeAtributo tda){
-        return tda == TEXTO;
+    public boolean esAdmitidoPor(TipoDeAtributo tda) {
+        return tda.admiteTexto(this);
+    }
+
+    @Override
+    public boolean estaVacio() {
+        return texto == null || texto.isEmpty();
     }
 }

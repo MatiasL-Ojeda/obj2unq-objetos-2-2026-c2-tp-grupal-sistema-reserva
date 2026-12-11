@@ -2,13 +2,20 @@ package ar.edu.unq.po2.tp.sistemareservas;
 
 import java.time.LocalDate;
 
-import static ar.edu.unq.po2.tp.sistemareservas.TipoDeAtributo.FECHA;
-
-public class ValorAtributoFecha extends ValorAtributo{
+public class ValorAtributoFecha extends ValorAtributo {
     private LocalDate fecha;
 
+    public ValorAtributoFecha(LocalDate fecha) {
+        this.fecha = fecha;
+    }
+
     @Override
-    public boolean validez(TipoDeAtributo tda){
-        return tda == FECHA;
+    public boolean esAdmitidoPor(TipoDeAtributo tda) {
+        return tda.admiteFecha(this);
+    }
+
+    @Override
+    public boolean estaVacio() {
+        return fecha == null;
     }
 }

@@ -2,40 +2,22 @@ package ar.edu.unq.po2.tp.sistemareservas;
 
 import org.junit.jupiter.api.Test;
 
-import java.lang.reflect.Field;
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mock;
 
 class AtributosTest {
 
-    private void setField(Object target, String fieldName, Object value) {
-        try {
-            Field field = target.getClass().getDeclaredField(fieldName);
-            field.setAccessible(true);
-            field.set(target, value);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @Test
-    void tipoDeAtributoEnum() {
-        assertEquals(5, TipoDeAtributo.values().length);
-        assertEquals(TipoDeAtributo.TEXTO, TipoDeAtributo.valueOf("TEXTO"));
-        assertEquals(TipoDeAtributo.NUMERICO, TipoDeAtributo.valueOf("NUMERICO"));
-        assertEquals(TipoDeAtributo.BOOLEANO, TipoDeAtributo.valueOf("BOOLEANO"));
-        assertEquals(TipoDeAtributo.FECHA, TipoDeAtributo.valueOf("FECHA"));
-        assertEquals(TipoDeAtributo.TRANSPORTE, TipoDeAtributo.valueOf("TRANSPORTE"));
-    }
-
     @Test
     void atributoDinamico() {
-        AtributoDinamico ad = new AtributoDinamico("Desayuno incluido", true, TipoDeAtributo.BOOLEANO);
+        TipoBooleano tipoBooleano = new TipoBooleano();
+        AtributoDinamico ad = new AtributoDinamico("Desayuno incluido", true, tipoBooleano);
 
         assertEquals("Desayuno incluido", ad.getNombreAtributo());
         assertTrue(ad.getObligatoriedad());
-        assertEquals(TipoDeAtributo.BOOLEANO, ad.getTipo());
+        assertTrue(ad.admite(new ValorAtributoBooleano(true)));
+        assertFalse(ad.admite(new ValorAtributoTexto("si")));
 
         ad.setObligatoriedad(false);
         assertFalse(ad.getObligatoriedad());
@@ -43,104 +25,72 @@ class AtributosTest {
 
     @Test
     void valoresAtributosValidez() {
-        ValorAtributoBooleano vab = new ValorAtributoBooleano();
-        assertTrue(vab.validez(TipoDeAtributo.BOOLEANO));
-        assertFalse(vab.validez(TipoDeAtributo.TEXTO));
+        ValorAtributoBooleano vab = new ValorAtributoBooleano(true);
+        assertTrue(vab.esAdmitidoPor(new TipoBooleano()));
+        assertFalse(vab.esAdmitidoPor(new TipoTexto()));
 
-        ValorAtributoFecha vaf = new ValorAtributoFecha();
-        assertTrue(vaf.validez(TipoDeAtributo.FECHA));
-        assertFalse(vaf.validez(TipoDeAtributo.NUMERICO));
+        ValorAtributoFecha vaf = new ValorAtributoFecha(LocalDate.now());
+        assertTrue(vaf.esAdmitidoPor(new TipoFecha()));
+        assertFalse(vaf.esAdmitidoPor(new TipoNumerico()));
 
-        ValorAtributoNumerico van = new ValorAtributoNumerico();
-        assertTrue(van.validez(TipoDeAtributo.NUMERICO));
-        assertFalse(van.validez(TipoDeAtributo.BOOLEANO));
+        ValorAtributoNumerico van = new ValorAtributoNumerico(10);
+        assertTrue(van.esAdmitidoPor(new TipoNumerico()));
+        assertFalse(van.esAdmitidoPor(new TipoBooleano()));
 
-        ValorAtributoTexto vat = new ValorAtributoTexto();
-        assertTrue(vat.validez(TipoDeAtributo.TEXTO));
-        assertFalse(vat.validez(TipoDeAtributo.FECHA));
+        ValorAtributoTexto vat = new ValorAtributoTexto("Texto");
+        assertTrue(vat.esAdmitidoPor(new TipoTexto()));
+        assertFalse(vat.esAdmitidoPor(new TipoFecha()));
 
-        ValorAtributoTransporte vatr = new ValorAtributoTransporte();
-        assertTrue(vatr.validez(TipoDeAtributo.TRANSPORTE));
-        assertFalse(vatr.validez(TipoDeAtributo.TEXTO));
+        ValorAtributoTransporte vatr = new ValorAtributoTransporte(mock(MetodoTraslado.class));
+        assertTrue(vatr.esAdmitidoPor(new TipoTransporte()));
+        assertFalse(vatr.esAdmitidoPor(new TipoTexto()));
     }
 
     @Test
     void atributoDefinidoObligatorioYValorNulo() {
-        AtributoDefinido adef = new AtributoDefinido();
-        AtributoDinamico ad = new AtributoDinamico("Nombre", true, TipoDeAtributo.TEXTO);
-        setField(adef, "ad", ad);
-        setField(adef, "va", null);
+        AtributoDinamico ad = new AtributoDinamico("Nombre", true, new TipoTexto());
+        AtributoDefinido adef = new AtributoDefinido(ad, null);
 
         assertFalse(adef.esValido());
     }
 
     @Test
     void atributoDefinidoObligatorioYValorVacio() {
-        AtributoDefinido adef = new AtributoDefinido();
-        AtributoDinamico ad = new AtributoDinamico("Nombre", true, TipoDeAtributo.TEXTO);
-        ValorAtributoTexto vat = new ValorAtributoTexto() {
-            @Override
-            public String toString() {
-                return "";
-            }
-        };
-        setField(adef, "ad", ad);
-        setField(adef, "va", vat);
+        AtributoDinamico ad = new AtributoDinamico("Nombre", true, new TipoTexto());
+        AtributoDefinido adef = new AtributoDefinido(ad, new ValorAtributoTexto(""));
 
         assertFalse(adef.esValido());
     }
 
     @Test
     void atributoDefinidoObligatorioValido() {
-        AtributoDefinido adef = new AtributoDefinido();
-        AtributoDinamico ad = new AtributoDinamico("Edad", true, TipoDeAtributo.NUMERICO);
-        ValorAtributoNumerico van = new ValorAtributoNumerico() {
-            @Override
-            public String toString() {
-                return "25";
-            }
-        };
-        setField(adef, "ad", ad);
-        setField(adef, "va", van);
+        AtributoDinamico ad = new AtributoDinamico("Edad", true, new TipoNumerico());
+        AtributoDefinido adef = new AtributoDefinido(ad, new ValorAtributoNumerico(25));
 
         assertTrue(adef.esValido());
     }
 
     @Test
     void atributoDefinidoObligatorioTipoInconsistente() {
-        AtributoDefinido adef = new AtributoDefinido();
-        AtributoDinamico ad = new AtributoDinamico("Edad", true, TipoDeAtributo.NUMERICO);
-        ValorAtributoTexto vat = new ValorAtributoTexto() {
-            @Override
-            public String toString() {
-                return "veinticinco";
-            }
-        };
-        setField(adef, "ad", ad);
-        setField(adef, "va", vat);
+        AtributoDinamico ad = new AtributoDinamico("Edad", true, new TipoNumerico());
+        AtributoDefinido adef = new AtributoDefinido(ad, new ValorAtributoTexto("veinticinco"));
 
         assertFalse(adef.esValido());
     }
 
     @Test
     void atributoDefinidoNoObligatorioYValorNulo() {
-        AtributoDefinido adef = new AtributoDefinido();
-        AtributoDinamico ad = new AtributoDinamico("Opcional", false, TipoDeAtributo.BOOLEANO);
-        setField(adef, "ad", ad);
-        setField(adef, "va", null);
+        AtributoDinamico ad = new AtributoDinamico("Opcional", false, new TipoBooleano());
+        AtributoDefinido adef = new AtributoDefinido(ad, null);
 
         assertTrue(adef.esValido());
     }
 
     @Test
     void atributoDefinidoNoObligatorioConValorValido() {
-        AtributoDefinido adef = new AtributoDefinido();
-        AtributoDinamico ad = new AtributoDinamico("Opcional", false, TipoDeAtributo.BOOLEANO);
-        ValorAtributoBooleano vab = new ValorAtributoBooleano();
-        setField(adef, "ad", ad);
-        setField(adef, "va", vab);
+        AtributoDinamico ad = new AtributoDinamico("Opcional", false, new TipoBooleano());
+        AtributoDefinido adef = new AtributoDefinido(ad, new ValorAtributoBooleano(false));
 
         assertTrue(adef.esValido());
     }
 }
-

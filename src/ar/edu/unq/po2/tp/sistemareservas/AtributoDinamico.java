@@ -26,7 +26,7 @@ public class AtributoDinamico {
         return obligatoriedad;
     }
 
-    public TipoDeAtributo getTipo() {
-        return tipo;
+    public boolean admite(ValorAtributo valor) {
+        return tipo.admite(valor);
     }
 }

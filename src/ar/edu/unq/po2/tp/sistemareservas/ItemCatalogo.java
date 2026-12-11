@@ -33,6 +33,7 @@ public abstract class ItemCatalogo {
     public int getCodigo(){return codigo;}
     public boolean tieneDisponibilidad(){return disponible;}
     public void setDisponibilidad(boolean disponible){this.disponible = disponible;}
+    public void agregarAtributo(AtributoDefinido atributo){this.atributosDefinidos.add(atributo);}
     //Valida todos los atributos dinamicos y fijos obligatorios
     public boolean validar(){
         // El codigo no puede ser menor a 1, por lo que igualarlo a 0 comprueba que no se le dio un valor.

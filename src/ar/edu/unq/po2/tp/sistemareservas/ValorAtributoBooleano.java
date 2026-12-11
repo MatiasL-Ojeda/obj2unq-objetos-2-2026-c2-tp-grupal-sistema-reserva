@@ -1,12 +1,19 @@
 package ar.edu.unq.po2.tp.sistemareservas;
 
-import static ar.edu.unq.po2.tp.sistemareservas.TipoDeAtributo.BOOLEANO;
-
-public class ValorAtributoBooleano extends ValorAtributo{
+public class ValorAtributoBooleano extends ValorAtributo {
     private boolean valorDeVerdad;
 
+    public ValorAtributoBooleano(boolean valorDeVerdad) {
+        this.valorDeVerdad = valorDeVerdad;
+    }
+
     @Override
-    public boolean validez(TipoDeAtributo tda){
-        return tda == BOOLEANO;
+    public boolean esAdmitidoPor(TipoDeAtributo tda) {
+        return tda.admiteBooleano(this);
+    }
+
+    @Override
+    public boolean estaVacio() {
+        return false;
     }
 }

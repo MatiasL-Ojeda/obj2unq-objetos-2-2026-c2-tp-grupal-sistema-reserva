@@ -1,12 +1,19 @@
 package ar.edu.unq.po2.tp.sistemareservas;
 
-import static ar.edu.unq.po2.tp.sistemareservas.TipoDeAtributo.TRANSPORTE;
-
-public class ValorAtributoTransporte extends ValorAtributo{
+public class ValorAtributoTransporte extends ValorAtributo {
     private MetodoTraslado transporte;
 
+    public ValorAtributoTransporte(MetodoTraslado transporte) {
+        this.transporte = transporte;
+    }
+
     @Override
-    public boolean validez(TipoDeAtributo tda){
-        return tda == TRANSPORTE;
+    public boolean esAdmitidoPor(TipoDeAtributo tda) {
+        return tda.admiteTransporte(this);
+    }
+
+    @Override
+    public boolean estaVacio() {
+        return transporte == null;
     }
 }
