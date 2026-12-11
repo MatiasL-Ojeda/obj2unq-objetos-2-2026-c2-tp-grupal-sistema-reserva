@@ -10,13 +10,14 @@ class EstadoSolicitudPendienteTest {
 
     private Reserva reserva;
 
-        private ItemCatalogo item;
+    private ItemCatalogo item;
 
     private EstadoSolicitudPendiente estado;
 
     @BeforeEach
     void setUp() {
         estado = new EstadoSolicitudPendiente();
+        reserva = mock(Reserva.class);
     }
 
     @Test

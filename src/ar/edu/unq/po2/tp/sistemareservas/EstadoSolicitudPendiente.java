@@ -10,7 +10,7 @@ public class EstadoSolicitudPendiente extends EstadoReserva {
         r.setEstadoActual(new EstadoCancelada());
     }
     @Override
-    public void notificarSubsistema(ObservadorEstadoReserva subsistema, String mail){}
+    public void notificarSubsistema(Subsistema subsistema, String mail){}
     @Override
     public void agregarServicio(Reserva reserva, ItemCatalogo item){
         reserva.agregarServicioConfirmado(item);

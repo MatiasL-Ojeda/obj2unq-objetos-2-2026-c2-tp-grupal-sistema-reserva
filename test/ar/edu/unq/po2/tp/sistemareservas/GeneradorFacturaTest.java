@@ -10,49 +10,32 @@ class GeneradorFacturaTest {
     private MailSender remitente;
     private VoucherGenerator generador;
     private GeneradorFactura generadorFactura;
-
+    private Comprobante comprobante;
+    private String direccionDestino = "cliente@gmail.com";
     @BeforeEach
     void setUp() {
         remitente = mock(MailSender.class);
         generador = mock(VoucherGenerator.class);
+        comprobante = mock(Comprobante.class);
         generadorFactura = new GeneradorFactura(remitente, generador);
     }
 
     @Test
     void generaComprobanteCuandoLaReservaFinaliza() {
-        Comprobante comprobante = new Comprobante();
-
+        // Generamos el comportamiento.
         when(generador.generarComprobante()).thenReturn(comprobante);
 
-        generadorFactura.upDate("cliente@gmail.com",
-                                new EstadoEnCurso(),
-                                new EstadoFinalizada());
+        generadorFactura.reservaFinalizada(direccionDestino);
 
+        // Verificacion
         verify(generador).generarComprobante();
 
-        verify(remitente).enviarMail(eq("cliente@gmail.com"),
-                                     eq("Finalización de reserva"),
-                                     anyString(),
-                                     same(comprobante));
+        verify(remitente).enviarMail(
+                direccionDestino,
+                "Finalización de reserva",
+                "Gracias por reservar con nosotros, lo esperamos nuevamente.",
+                comprobante
+        );
     }
 
-    @Test
-    void noGeneraComprobanteSiLaReservaNoFinaliza() {
-        generadorFactura.upDate("cliente@gmail.com",
-                                new EstadoConfirmada(),
-                                new EstadoEnCurso());
-
-        verifyNoInteractions(generador);
-        verifyNoInteractions(remitente);
-    }
-
-    @Test
-    void noGeneraComprobanteSiNoCambiaElEstado() {
-        EstadoReserva estado = new EstadoFinalizada();
-
-        generadorFactura.upDate("cliente@gmail.com", estado, estado);
-
-        verifyNoInteractions(generador);
-        verifyNoInteractions(remitente);
-    }
 }

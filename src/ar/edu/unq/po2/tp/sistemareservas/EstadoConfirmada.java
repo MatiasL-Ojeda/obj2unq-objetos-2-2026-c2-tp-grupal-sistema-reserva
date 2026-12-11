@@ -12,7 +12,7 @@ public class EstadoConfirmada extends EstadoReserva{
         r.setEstadoActual(new EstadoCancelada());
     }
     @Override
-    public void notificarSubsistema(ObservadorEstadoReserva subsistema, String mail){
+    public void notificarSubsistema(Subsistema subsistema, String mail){
         subsistema.reservaConfirmada(mail);
     }
 }
